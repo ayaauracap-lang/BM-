@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Prime Minister Brief · Bangladesh 25 Crore · Carbon Finance</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px}
+:root{
+  --ink:    #0e1810;
+  --forest: #1a4a28;
+  --mid:    #2d7a48;
+  --pale:   #edf5ee;
+  --gold:   #9a6e00;
+  --gold-bg:#fdf6dc;
+  --gold-br:#e8cc60;
+  --paper:  #fafaf7;
+  --rule:   #d4e4d4;
+  --muted:  #4a5e4e;
+  --red:    #8a1a1a;
+  --red-bg: #fdf4f4;
+  --red-br: #dca0a0;
+  --serif:  'EB Garamond', serif;
+  --sans:   'Outfit', sans-serif;
+  --mono:   'JetBrains Mono', monospace;
+}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  min-height:100vh;
+}
+
+/* ── LETTERHEAD ── */
+.lh{
+  background:var(--forest);
+  position:relative;overflow:hidden;
+}
+.lh::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold-br) 0%,#f0d860 50%,var(--gold-br) 100%);
+}
+.lh-inner{
+  max-width:720px;margin:0 auto;padding:24px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.lh-title{
+  color:#fff;font-size:0.85rem;font-weight:600;line-height:1.4;
+}
+.lh-title span{
+  display:block;font-size:0.62rem;font-weight:400;
+  color:rgba(255,255,255,0.5);margin-top:2px;
+}
+.lh-meta{
+  font-family:var(--mono);font-size:0.58rem;
+  color:rgba(255,255,255,0.35);text-align:right;line-height:1.9;
+}
+
+/* ── WRAPPER ── */
+.wrap{max-width:720px;margin:0 auto;padding:0 40px;}
+
+/* ── DOCUMENT STAMP ── */
+.stamp{
+  padding:36px 0 28px;
+  border-bottom:2px solid var(--forest);
+}
+.stamp-type{
+  font-family:var(--mono);font-size:0.58rem;font-weight:600;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--mid);margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.stamp-type::before{content:'';display:block;width:18px;height:1px;background:var(--mid);}
+.stamp h1{
+  font-family:var(--serif);
+  font-size:clamp(1.5rem,4vw,2.1rem);
+  font-weight:700;color:var(--ink);
+  line-height:1.2;letter-spacing:-0.01em;
+  margin-bottom:6px;
+}
+.stamp-sub{
+  font-family:var(--serif);font-style:italic;
+  font-size:1rem;color:var(--muted);
+}
+
+/* ── THE CORE NUMBERS — two only ── */
+.two-numbers{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;background:var(--rule);
+  border:1px solid var(--rule);
+  margin:28px 0;
+}
+.tn{
+  background:#fff;padding:24px 26px;
+}
+.tn .label{
+  font-family:var(--mono);font-size:0.58rem;font-weight:600;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:8px;
+}
+.tn .val{
+  font-family:var(--serif);
+  font-size:clamp(2rem,4vw,2.8rem);
+  font-weight:700;color:var(--forest);
+  line-height:1;margin-bottom:6px;
+  letter-spacing:-0.02em;
+}
+.tn .val.gold{color:var(--gold);}
+.tn .desc{font-size:0.8rem;color:var(--muted);line-height:1.55;}
+.tn .src{
+  font-family:var(--mono);font-size:0.58rem;
+  color:#a0b8a0;margin-top:6px;font-style:italic;
+}
+
+/* ── BODY ── */
+.body-block{padding:24px 0;border-bottom:1px solid var(--rule);}
+.body-block:last-of-type{border-bottom:none;}
+
+.block-label{
+  font-family:var(--mono);font-size:0.58rem;font-weight:600;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:10px;
+}
+.body-block p{
+  font-family:var(--serif);
+  font-size:1.02rem;color:var(--muted);
+  line-height:1.85;margin-bottom:10px;
+}
+.body-block p:last-child{margin-bottom:0;}
+.body-block p b{color:var(--ink);font-weight:600;}
+.body-block p em{font-style:italic;}
+
+/* ── RISK BOX ── */
+.risk{
+  background:var(--red-bg);
+  border:1px solid var(--red-br);
+  border-left:4px solid var(--red);
+  border-radius:0 4px 4px 0;
+  padding:18px 22px;margin:18px 0;
+}
+.risk .rl{
+  font-family:var(--mono);font-size:0.58rem;font-weight:700;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--red);margin-bottom:8px;
+}
+.risk p{
+  font-family:var(--serif);
+  font-size:0.96rem;color:#4a1a1a;line-height:1.75;
+  margin-bottom:0;
+}
+.risk p b{color:var(--red);font-weight:700;}
+
+/* ── OPPORTUNITY BOX ── */
+.opportunity{
+  background:var(--pale);
+  border:1px solid var(--rule);
+  border-left:4px solid var(--forest);
+  border-radius:0 4px 4px 0;
+  padding:18px 22px;margin:18px 0;
+}
+.opportunity .ol{
+  font-family:var(--mono);font-size:0.58rem;font-weight:700;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--forest);margin-bottom:8px;
+}
+.opportunity p{
+  font-family:var(--serif);
+  font-size:0.96rem;color:var(--muted);line-height:1.75;
+  margin-bottom:0;
+}
+.opportunity p b{color:var(--forest);font-weight:700;}
+
+/* ── THE ASK ── */
+.the-ask{
+  background:var(--forest);
+  padding:36px 40px;
+  margin:0 -40px;
+}
+.ask-label{
+  font-family:var(--mono);font-size:0.58rem;font-weight:700;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);margin-bottom:16px;
+}
+.ask-h{
+  font-family:var(--serif);
+  font-size:clamp(1.1rem,2.5vw,1.5rem);
+  font-weight:600;color:#fff;
+  line-height:1.3;margin-bottom:18px;
+}
+.ask-actions{
+  display:flex;flex-direction:column;gap:12px;
+  margin-bottom:24px;
+}
+.action{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:14px 18px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:4px;
+}
+.action .an{
+  font-family:var(--mono);font-size:0.68rem;font-weight:700;
+  color:rgba(255,255,255,0.35);flex-shrink:0;padding-top:2px;
+  width:20px;
+}
+.action .at{font-size:0.85rem;font-weight:600;color:#fff;margin-bottom:2px;}
+.action .ad{font-size:0.76rem;color:rgba(255,255,255,0.5);line-height:1.5;}
+.action .aq{
+  font-family:var(--mono);font-size:0.6rem;font-weight:700;
+  letter-spacing:0.08em;text-transform:uppercase;
+  color:#7ade9a;margin-left:auto;flex-shrink:0;padding-top:3px;
+}
+
+.cta{
+  display:inline-block;text-decoration:none;
+  background:#7ade9a;color:#0a2214;
+  border-radius:3px;padding:12px 24px;
+  font-size:0.85rem;font-weight:700;
+  transition:opacity .15s;
+}
+.cta:hover{opacity:.88;}
+.cta small{display:block;font-size:0.62rem;font-weight:400;opacity:.6;margin-top:1px;}
+
+/* ── FOOTER ── */
+.foot{
+  padding:20px 40px;margin:0 -40px;
+  border-top:1px solid rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  margin-top:0;
+}
+.foot-note{
+  font-family:var(--mono);font-size:0.58rem;
+  color:rgba(255,255,255,0.2);line-height:1.9;
+}
+
+/* RESPONSIVE */
+@media(max-width:560px){
+  .wrap{padding:0 20px;}
+  .lh-inner{padding:18px 20px;flex-direction:column;align-items:flex-start;gap:8px;}
+  .lh-meta{text-align:left;}
+  .two-numbers{grid-template-columns:1fr;}
+  .the-ask{padding:28px 20px;margin:0 -20px;}
+  .foot{padding:16px 20px;margin:0 -20px;}
+  .stamp{padding:28px 0 20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- LETTERHEAD -->
+<div class="lh">
+  <div class="lh-inner">
+    <div class="lh-title">
+      Bangladesh · 25 Crore Tree Plantation Programme
+      <span>Prime Minister's Office · Decision Brief · Carbon Finance</span>
+    </div>
+    <div class="lh-meta">
+      Ref: PMB-2026-CF-001<br>
+      March 2026 · Confidential
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- STAMP -->
+  <div class="stamp">
+    <div class="stamp-type">Prime Minister's Decision Brief</div>
+    <h1>One decision separates<br>trees from sovereign wealth.</h1>
+    <div class="stamp-sub">Bangladesh's 25 Crore Programme · Carbon Finance Opportunity · 2026–2055</div>
+  </div>
+
+  <!-- THE TWO NUMBERS -->
+  <div class="two-numbers">
+    <div class="tn">
+      <div class="label">What has been committed</div>
+      <div class="val">−12.71 Mt</div>
+      <div class="desc">CO₂ removal target by 2035, AFOLU sector.<br>This programme is Bangladesh's primary instrument for meeting that commitment to the UNFCCC.</div>
+      <div class="src">MoEFCC NDC 3.0 · September 2025 · p.28</div>
+    </div>
+    <div class="tn">
+      <div class="label">What is at stake</div>
+      <div class="val gold">USD 3.75B</div>
+      <div class="desc">30-year sovereign carbon revenue potential from 250 million trees — contingent on deploying internationally compliant monitoring infrastructure.</div>
+      <div class="src">IPCC Tier 2 modelling · Article 6 high scenario · projection</div>
+    </div>
+  </div>
+
+  <!-- THE SITUATION -->
+  <div class="body-block">
+    <div class="block-label">The Situation</div>
+    <p>
+      Bangladesh announced the 25 Crore Programme on 11 March 2026.
+      Planting begins May 2026 across 64 districts.
+      The NDC 3.0 commitment to the UNFCCC is binding.
+      <b>The biology will work. The trees will absorb CO₂.</b>
+    </p>
+    <p>
+      The question before the Prime Minister is not whether to plant trees.
+      That decision has been made. The question is whether Bangladesh will
+      <b>capture the financial and diplomatic value</b> of what it is already doing —
+      or allow USD 3.75 billion in sovereign climate assets to remain
+      unverified, unreported, and unsold.
+    </p>
+  </div>
+
+  <!-- THE RISK -->
+  <div class="body-block">
+    <div class="block-label">The Risk of Inaction</div>
+    <div class="risk">
+      <div class="rl">⚠ If no MRV infrastructure is deployed</div>
+      <p>
+        Every year of planting without verified monitoring is a year of CO₂ absorption
+        that <b>cannot be retroactively credited</b> under international registry rules.
+        The GCF grant window, World Bank FCPF, and Article 6 bilateral markets
+        all require continuous data from programme inception.
+        <b>The cost of delay is permanent — not recoverable.</b>
+      </p>
+    </div>
+
+    <div class="opportunity">
+      <div class="ol">With verified MRV infrastructure</div>
+      <p>
+        The same trees, the same planting, the same CO₂ —
+        becomes <b>USD 750 million to 3.75 billion</b> in verified sovereign assets,
+        direct access to <b>USD 90.23 billion</b> in conditional international climate finance,
+        and Bangladesh's strongest instrument for NDC 3.0 UNFCCC compliance reporting.
+      </p>
+    </div>
+  </div>
+
+  <!-- WHAT MRV IS — ONE PARAGRAPH -->
+  <div class="body-block">
+    <div class="block-label">What Is Required</div>
+    <p>
+      International carbon registries — Verra VCS, Gold Standard, UNFCCC Article 6 —
+      require continuous, independently auditable proof that every planted tree
+      is alive and sequestering CO₂. This means satellite monitoring,
+      ground sensors, AI species classification, and a blockchain audit trail.
+      Bangladesh already has sovereign carbon credit experience through IDCOL
+      (2.53 million credits, USD 16.25 million since 2006).
+      <b>The framework is proven. The scale-up requires a decision.</b>
+    </p>
+  </div>
+
+</div><!-- /wrap -->
+
+<!-- THE ASK -->
+<div class="the-ask">
+  <div style="max-width:720px;margin:0 auto;">
+    <div class="ask-label">The Decision Required</div>
+    <div class="ask-h">
+      Three actions. All executable in 2026.<br>
+      None requires new legislation.
+    </div>
+
+    <div class="ask-actions">
+      <div class="action">
+        <div class="an">01</div>
+        <div>
+          <div class="at">Direct MoEFCC to formalise a data-sharing agreement with the platform provider</div>
+          <div class="ad">Authorises deployment of monitoring infrastructure across 64 districts from programme inception — ensuring Year 1 planting is credited.</div>
+        </div>
+        <div class="aq">Q2 2026</div>
+      </div>
+      <div class="action">
+        <div class="an">02</div>
+        <div>
+          <div class="at">Submit GCF Funding Proposal with MoEFCC NDA co-sponsorship</div>
+          <div class="ad">Bangladesh's LDC status and NDC 3.0 AFOLU commitment qualify this programme for USD 180–250M in Green Climate Fund anchor financing.</div>
+        </div>
+        <div class="aq">Q2 2026</div>
+      </div>
+      <div class="action">
+        <div class="an">03</div>
+        <div>
+          <div class="at">Commission a one-division pilot before national deployment</div>
+          <div class="ad">Authorise a structured technical pilot in one division — allowing independent evaluation before committing to full national deployment. Minimal risk. Maximum due diligence.</div>
+        </div>
+        <div class="aq">Q3 2026</div>
+      </div>
+    </div>
+
+    <a href="https://ayaauracap-lang.github.io/banglatrees25/banglatrees-v2.html"
+       target="_blank" class="cta">
+      Review the Platform Prototype →
+      <small>Illustrative MRV dashboard · Carbon accounting engine · System architecture</small>
+    </a>
+
+  <div class="foot">
+    <div class="foot-note">
+      Sources: MoEFCC NDC 3.0 · UNFCCC Sep 2025 &nbsp;·&nbsp;
+      IPCC 2019 AFOLU Guidelines &nbsp;·&nbsp;
+      Verra VCS Programme Rules v4.5 &nbsp;·&nbsp;
+      OPIS Article 6 Asia-Pacific 2025 &nbsp;·&nbsp;
+      Sylvera ARR Pricing 2025 &nbsp;·&nbsp;
+      TBS News · IDCOL Report &nbsp;·&nbsp;
+      BSS News · 11 March 2026
+    </div>
+    <div style="font-family:var(--mono);font-size:0.58rem;color:rgba(255,255,255,0.2);">
+      PMB-2026-CF-001 · BanglaTrees Platform
+    </div>
+  </div>
+  </div>
+</div>
+
+</body>
+</html>
